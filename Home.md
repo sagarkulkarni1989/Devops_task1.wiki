@@ -53,18 +53,18 @@ Task
 		7. ssh ansadmin@target machine public IP
 
 6. Install web server- nginx
-		1. sudo amazon-linux-extras list | grep epel
-		2. sudo amazon-linux-extras enable epel
-                3.  sudo yum install epel-release
-                4. sudo yum install nginx
-                5. systemctl start nginx
-                6. systemctl enable nginx
-                7. systemctl status nginx
-		8.  nginx -v
-		9. cd /usr/share/nginx/html
-		10. cat /etc/os-release   OS information
-		11. vim index.html    - Add information
-		12. hit public ip to browser
+> sudo amazon-linux-extras list | grep epel
+> sudo amazon-linux-extras enable epel
+> sudo yum install epel-release
+> sudo yum install nginx
+> systemctl start nginx
+> systemctl enable nginx
+> systemctl status nginx
+> nginx -v
+> cd /usr/share/nginx/html
+> cat /etc/os-release   OS information`
+> vim index.html    - Add information`
+> hit public ip to browser
 EXTRA 
 2] Write BASH script for installing web server -nginx
 ******************
