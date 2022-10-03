@@ -53,18 +53,18 @@ Task
 * ssh ansadmin@target machine public IP
 
 6. Install web server- nginx
-> sudo amazon-linux-extras list | grep epel
-> sudo amazon-linux-extras enable epel
-> sudo yum install epel-release
-> sudo yum install nginx
-> systemctl start nginx
-> systemctl enable nginx
-> systemctl status nginx
-> nginx -v
-> cd /usr/share/nginx/html
-> cat /etc/os-release   OS information`
-> vim index.html    - Add information`
-> hit public ip to browser
+* sudo amazon-linux-extras list | grep epel
+* sudo amazon-linux-extras enable epel
+* sudo yum install epel-release
+* sudo yum install nginx
+* systemctl start nginx
+* systemctl enable nginx
+* systemctl status nginx
+* nginx -v
+* cd /usr/share/nginx/html
+* cat /etc/os-release   OS information`
+* vim index.html    - Add information`
+* hit public ip to browser
 EXTRA 
 2] Write BASH script for installing web server -nginx
 ******************
@@ -180,20 +180,26 @@ on control node
   - name: wordpress installation
     shell: "docker run --name some_wordpress -p 8080:80 -d wordpress"
 **Task 6: Jenkins. Automate, Manage and Control**
-TASK 1 and 2 
-AWS account 
-get one amazon linux machine 
-sudo su -
-yum install docker -y
-docker --version 
-service docker start
-service docker status
-docker pull  jenkins/jenkins:lts
-docker images 
-docker run -u 0 -d -p 8080:8080 -p 50000:50000 -v /data/jenkins:/var/jenkins_home jenkins/jenkins:lts   (The easy fix it to use the -u parameter. Keep in mind this will run as a root user (uid=0))
-TASK 4] 
-Steps : New item - <name of the job> Select freestype project - Bud steps - Execute shell   date -u
+* TASK 1 and 2 
+* AWS account 
+* get one amazon linux machine 
+* sudo su -
+* yum install docker -y
+* docker --version 
+* service docker start
+* service docker status
+* docker pull  jenkins/jenkins:lts
+* docker images 
+* docker run -u 0 -d -p 8080:8080 -p 50000:50000 -v /data/jenkins:/var/jenkins_home jenkins/jenkins:lts   (The easy fix it to use the -u parameter. Keep in mind this will run as a root user (uid=0))
+
+
+![image](https://user-images.githubusercontent.com/46215433/193639803-02c674b0-10d5-42d7-8da6-290f8e2cc5f9.png)
+![image](https://user-images.githubusercontent.com/46215433/193639828-27745795-25b2-4a48-9a4d-db79b4fef133.png)
+![image](https://user-images.githubusercontent.com/46215433/193639968-f043762d-ce53-467b-889e-75a767d89c27.png)
+![image](https://user-images.githubusercontent.com/46215433/193640115-87805e57-0d19-4dab-af04-eb66498e9df1.png)
+* Steps : New item - <name of the job> Select freestype project - Bud steps - Execute shell   date -u
 Execute job : 
+
 EXTRA 2 Create an ansible playbook, which will deploy Jenkins.
 ---
 - hosts: kubernetes
@@ -201,4 +207,5 @@ EXTRA 2 Create an ansible playbook, which will deploy Jenkins.
   tasks:
   - name: Install jenkins docker image
     shell: "docker run -u 0 -d -p 8080:8080 -p 50000:50000 -v /data/jenkins:/var/jenkins_home jenkins/jenkins:lts"
+
 **Task 7: Logging & Monitoring**
