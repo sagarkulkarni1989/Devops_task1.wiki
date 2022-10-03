@@ -44,27 +44,27 @@ Task
 		ssh -i mydevopskey.pem ec2-user@15.207.71.250
 
 5. ping and SSH passed from one instance to another and vice versa. Configure SSH connectivity:
-		1] login to both instances using default username and create user in both instances
-		2] create a user : Create ansadmin
-		3] passwd ansadmin
-        4] sudo su - ansadmin
-        5] ssh-keygen
-		6] ssh-copy-id ansadnin@targetinstance
-		7] ssh ansadmin@target machine public IP
+		1. login to both instances using default username and create user in both instances
+		2. create a user : Create ansadmin
+		3. passwd ansadmin
+                4. sudo su - ansadmin
+                5. ssh-keygen
+		6. ssh-copy-id ansadnin@targetinstance
+		7. ssh ansadmin@target machine public IP
 
-6]Install web server- nginx
-		1] sudo amazon-linux-extras list | grep epel
-		2] sudo amazon-linux-extras enable epel
-        3] sudo yum install epel-release
-		4] sudo yum install nginx
-		5] systemctl start nginx
-		6] systemctl enable nginx
-		7] systemctl status nginx
-		8] nginx -v
-		9] cd /usr/share/nginx/html
-		10] cat /etc/os-release   OS information
-		11] vim index.html    - Add information
-		12] hit public ip to browser
+6. Install web server- nginx
+		1. sudo amazon-linux-extras list | grep epel
+		2. sudo amazon-linux-extras enable epel
+                3.  sudo yum install epel-release
+                4. sudo yum install nginx
+                5. systemctl start nginx
+                6. systemctl enable nginx
+                7. systemctl status nginx
+		8.  nginx -v
+		9. cd /usr/share/nginx/html
+		10. cat /etc/os-release   OS information
+		11. vim index.html    - Add information
+		12. hit public ip to browser
 EXTRA 
 2] Write BASH script for installing web server -nginx
 ******************
@@ -76,10 +76,9 @@ systemctl enable nginx
 systemctl start nginx
 echo -e "Hello World:\n\n $(uname -r)" > /usr/share/nginx/html/index.html
 
-               **Task 3: Terraform/IaC introduction** 
-Not done
-
-                             **Task 4: Docker** 
+## Task 3: Terraform/IaC introduction
+* Not done
+## Task 4: Docker
 TASKS1: bash script for installing Docker
 
 **dockerinstallation.sh**
