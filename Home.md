@@ -1,4 +1,4 @@
-                   **Task 1: Git/GitHub**
+ ## Task 1: Git/GitHub
 * git clone https://github.com/sagarkulkarni1989/Devops_task1.git
 * git branch
 * mkdir Tasks1
@@ -35,15 +35,15 @@
 * git branch delete sagar-new_feature
 * git push origin --delete sagar-new_feature
 
-                                **Task 2: AWS Cloud** 
+## Task 2: AWS Cloud
 Task 
-1] Done
-2] Done 
-3] Done 
-4] check SSH connection from your host to the created EC2: 
+1. Done
+2. Done 
+3. Done 
+4. check SSH connection from your host to the created EC2: 
 		ssh -i mydevopskey.pem ec2-user@15.207.71.250
 
-5] ping and SSH passed from one instance to another and vice versa. Configure SSH connectivity:
+5. ping and SSH passed from one instance to another and vice versa. Configure SSH connectivity:
 		1] login to both instances using default username and create user in both instances
 		2] create a user : Create ansadmin
 		3] passwd ansadmin
