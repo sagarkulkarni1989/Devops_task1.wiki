@@ -1,4 +1,4 @@
- ## Task 1: Git/GitHub
+#  ## Task 1: Git/GitHub
 * git clone https://github.com/sagarkulkarni1989/Devops_task1.git
 * git branch
 * mkdir Tasks1
@@ -35,7 +35,7 @@
 * git branch delete sagar-new_feature
 * git push origin --delete sagar-new_feature
 
-## Task 2: AWS Cloud
+# ## Task 2: AWS Cloud
 Task 
 1. Done
 2. Done 
@@ -44,13 +44,13 @@ Task
 		ssh -i mydevopskey.pem ec2-user@15.207.71.250
 
 5. ping and SSH passed from one instance to another and vice versa. Configure SSH connectivity:
-		1. login to both instances using default username and create user in both instances
-		2. create a user : Create ansadmin
-		3. passwd ansadmin
-                4. sudo su - ansadmin
-                5. ssh-keygen
-		6. ssh-copy-id ansadnin@targetinstance
-		7. ssh ansadmin@target machine public IP
+* login to both instances using default username and create user in both instances
+* create a user : Create ansadmin
+* passwd ansadmin
+* sudo su - ansadmin
+* ssh-keygen
+* ssh-copy-id ansadnin@targetinstance
+* ssh ansadmin@target machine public IP
 
 6. Install web server- nginx
 > sudo amazon-linux-extras list | grep epel
@@ -74,9 +74,10 @@ yum install epel-release -y
 yum install nginx -y
 systemctl enable nginx
 systemctl start nginx
-echo -e "Hello World:\n\n $(uname -r)" > /usr/share/nginx/html/index.html
+echo -e "Hello World" > /usr/share/nginx/html/index.html
+echo " os version is: $(cat /etc/*-release)" >> /usr/share/nginx/html/index.html
 
-## Task 3: Terraform/IaC introduction
+# ## Task 3: Terraform/IaC introduction
 * Not done
 ## Task 4: Docker
 TASKS1: bash script for installing Docker
