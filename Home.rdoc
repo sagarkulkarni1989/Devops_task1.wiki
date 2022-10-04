@@ -65,9 +65,9 @@ Task
 * cat /etc/os-release   OS information`
 * vim index.html    - Add information`
 * hit public ip to browser
-EXTRA 
+((*EXTRA *))
 2] Write BASH script for installing web server -nginx
-******************
+((*installweb.sh*))
 #!/bin/bash
 echo "installing nginx on server"
 yum install epel-release -y
@@ -80,7 +80,7 @@ echo " os version is: $(cat /etc/*-release)" >> /usr/share/nginx/html/index.html
 # ## Task 3: Terraform/IaC introduction
 * Not done
 ## Task 4: Docker
-TASKS1: bash script for installing Docker
+((*TASKS1:*)) bash script for installing Docker
 
 **dockerinstallation.sh**
 #!/bin/bash
@@ -90,7 +90,7 @@ service docker start
 versioninfo=$(docker --version)
 echo "docker version $versioninfo"
  
-TASK 2: docker container "hello world". 
+((*TASK 2:*)) docker container "hello world". 
 docker pull hello-world
 docker images
 docker run --name firsthello hello-world
@@ -100,7 +100,7 @@ EXTRA 2.1 , 3.1 , 3.1.1, 3.2
 **Dockerfile**
 FROM ubuntu
 ARG  DEBIAN_FRONTEND=noninteractive
-ENV DEVOPS=test
+env DEVOPS="test"
 RUN apt-get update
 RUN apt-get -y install apache2
 RUN apt-get update
@@ -108,11 +108,18 @@ RUN apt-get -y install apache2-utils
 #RUN apt-get clean
 EXPOSE 80
 COPY index.html /var/www/html
+ENTRYPOINT ["./webpage.sh"]
 ENTRYPOINT ["apache2ctl"]
 CMD ["-DFOREGROUND"]
 
-#######################################
+((*keep webpage.sh in same location *))
+#!/bin/bash
+echo "<html><head><title>Exadel -Task4</title></head><body><h1>DEVOPS: $DEVOPS <h1></body></html>" > /var/www/html/index.html
+apachectl -DFOREGROUND 
+((*build the image *))
+docker build -t webserver .
 docker images
+((*Container creation*))
 docker run -itd --name firstweb -p 80:80 webserver
 docker exec -it 5776e409283c /bin/bash
 
@@ -121,8 +128,8 @@ docker build -t sagarkulkarni1989/webserver:v1 .   <new image build>
 docker push sagarkulkarni1989/webserver:v1   
 docker tag webserver2 sagarkulkarni1989/webserver:v1  <existing images>
  
-**************Task 5*************
-# Install docker-compose
+((*Task 5 create a docker-compose file*))
+
 vi docker-compose.yml
 
 version: '3.9'
@@ -147,7 +154,8 @@ services:
       MYSQL_ROOT_PASSWORD: example
 
 docker compose up
-               **Task 5: Ansible for beginners**
+               
+**Task 5: Ansible for beginners**
 TASK: Ansible setup
 	1] AWS EC2 instance : 3 
 on control node 
