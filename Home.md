@@ -65,7 +65,7 @@ Task
 * cat /etc/os-release   OS information`
 * vim index.html    - Add information`
 * hit public ip to browser
-((*EXTRA *))
+
 2] Write BASH script for installing web server -nginx
 ((*installweb.sh*))
 #!/bin/bash
@@ -76,6 +76,8 @@ systemctl enable nginx
 systemctl start nginx
 echo -e "Hello World" > /usr/share/nginx/html/index.html
 echo " os version is: $(cat /etc/*-release)" >> /usr/share/nginx/html/index.html
+***
+
 
 # ## Task 3: Terraform/IaC introduction
 * Not done
