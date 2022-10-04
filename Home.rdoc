@@ -83,12 +83,12 @@ echo " os version is: $(cat /etc/*-release)" >> /usr/share/nginx/html/index.html
 ((*TASKS1:*)) bash script for installing Docker
 
 **dockerinstallation.sh**
-#!/bin/bash
-echo "installing docker on server"
-yum install docker -y
-service docker start
-versioninfo=$(docker --version)
-echo "docker version $versioninfo"
+(({#!/bin/bash}))
+(({echo "installing docker on server"}))
+(({yum install docker -y}))
+(({service docker start}))
+(({versioninfo=$(docker --version)}))
+(({echo "docker version $versioninfo"}))
  
 ((*TASK 2:*)) docker container "hello world". 
 docker pull hello-world
